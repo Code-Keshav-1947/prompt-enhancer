@@ -1,17 +1,20 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Header
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from groq import Groq
 from dotenv import load_dotenv
+from typing import Optional
 import os
-from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv()
 
 app = FastAPI()
 app.add_middleware(
-    CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 
 class PromptRequest(BaseModel):
@@ -24,8 +27,26 @@ async def health_check():
 
 
 @app.post("/optimize-prompt")
-async def optimize_prompt(request: PromptRequest):
+async def optimize_prompt(
+    request: PromptRequest,
+    authorization: Optional[str] = Header(None),
+):
+    # Extract the user's Groq API key from "Bearer <key>"
+    user_api_key = None
+    if authorization and authorization.startswith("Bearer "):
+        user_api_key = authorization.split(" ", 1)[1].strip()
+
+    # Use the user's key, or fall back to server env key if testing locally
+    api_key = user_api_key or os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise HTTPException(
+            status_code=401,
+            detail="Missing Groq API key. Please set it in the extension options.",
+        )
+
     try:
+        client = Groq(api_key=api_key)
         raw_prompt = request.prompt
         system_instruction = """
 You are a master Prompt Engineer and AI Facilitator. Your job is to take a user's raw, vague, or simple prompt from any domain (writing, coding, brainstorming, analysis, marketing, learning, etc.) and transform it into a clear, comprehensive, and highly effective prompt for a large language model.
