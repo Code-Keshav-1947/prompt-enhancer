@@ -2,12 +2,44 @@
 <html>
   <head>
     <title>AI Prompt Optimizer Settings</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      label {
+        display: block;
+        margin-bottom: 10px;
+      }
+      input {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+      }
+      button {
+        padding: 10px 20px;
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #45a049;
+      }
+      #status {
+        margin-top: 10px;
+        color: green;
+      }
+    </style>
   </head>
   <body>
-    <label for="apiKey">FastAPI / LLM API Key:</label>
+    <label for="apiKey">Groq API Key:</label>
     <input type="password" id="apiKey" placeholder="Enter your API key" />
     <button id="saveBtn">Save</button>
     <p id="status"></p>
+    To get your Groq API key, please visit
+    <a href="https://groq.com" target="_blank">Groq's website</a> and sign up
+    for an account.
     <script src="options.js"></script>
   </body>
 </html>

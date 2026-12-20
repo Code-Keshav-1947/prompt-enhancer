@@ -16,14 +16,17 @@ async function handleOptimize(prompt) {
   }
 
   try {
-    const response = await fetch("http://127.0.0.1:8000/optimize-prompt", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${userApiKey}`,
+    const response = await fetch(
+      "https://prompt-enhancer.up.railway.app/optimize-prompt",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${userApiKey}`,
+        },
+        body: JSON.stringify({ prompt }),
       },
-      body: JSON.stringify({ prompt }),
-    });
+    );
 
     if (!response.ok) {
       throw new Error(`Server error: ${response.status}`);

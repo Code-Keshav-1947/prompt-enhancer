@@ -5,7 +5,7 @@
   "options_page": "options.html",
   "description": "Intercepts and optimizes your prompts using your FastAPI middleware.",
   "permissions": ["activeTab", "scripting", "storage"],
-  "host_permissions": ["http://127.0.0.1:8000/*"],
+  "host_permissions": ["https://prompt-enhancer.up.railway.app/*"],
   "background": {
     "service_worker": "background.js"
   },
@@ -21,7 +21,10 @@
         "https://*.perplexity.ai/*",
         "https://*.you.com/*",
         "https://*.yuntian-deng-chatgpt.hf.space/*",
-        "https://*.huggingface.co/*"
+        "https://*.huggingface.co/*",
+        "https://*.google.com/*",
+        "https://*.microsoft.com/*",
+        "https://gemini.google.com/*"
       ],
       "js": ["content.js"]
     }
